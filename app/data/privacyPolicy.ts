@@ -1,13 +1,32 @@
 export const LEGAL_EFFECTIVE_DATE = "May 26, 2026";
-export const LEGAL_LAST_UPDATED = "May 26, 2026";
+export const LEGAL_LAST_UPDATED = "December 29, 2026";
 export const LEGAL_COMPANY_NAME = "Sharkship";
 export const LEGAL_COMPANY_LEGAL = "Sharkship Technologies Pvt. Ltd.";
 export const LEGAL_WEBSITE = "https://ewb.sharkship.in";
 export const LEGAL_SUPPORT_EMAIL = "support@sharkship.in";
+export const LEGAL_OFFICE_ADDRESS =
+  "3rd Floor, Enkay Square, Plot No. 448A, Udyog Vihar, Phase 5, Sector 19, Gurgaon, Haryana, 122016";
+
+export const MOBILE_APP_POLICY_EFFECTIVE_DATE = "December 29, 2026";
+export const MOBILE_APP_POLICY_LAST_UPDATED = "December 29, 2026";
+
+export type PolicyLink = { label: string; href: string };
+
+/**
+ * One item in a policy block. A plain string renders as a paragraph; the
+ * object forms cover the richer layouts used by the mobile app policy.
+ */
+export type PolicyBodyItem =
+  | string
+  | { subheading: string }
+  | { lead: string; text: string }
+  | { list: string[]; ordered?: boolean }
+  | { table: { columns: [string, string]; rows: [string, string][] } }
+  | { links: PolicyLink[] };
 
 export type PolicyContentBlock = {
   heading: string;
-  paragraphs: string[];
+  paragraphs: PolicyBodyItem[];
 };
 
 export type PolicySectionData = {
@@ -153,8 +172,296 @@ export const policySections: PolicySectionData[] = [
     ],
   },
   {
+    id: "mobile-app-privacy-policy",
+    title: "SECTION II – PRIVACY POLICY (MOBILE APPLICATIONS)",
+    content: [
+      {
+        heading: "Sharkship eWayBill Mobile App",
+        paragraphs: [
+          { lead: "Effective date:", text: MOBILE_APP_POLICY_EFFECTIVE_DATE },
+          { lead: "Last updated:", text: MOBILE_APP_POLICY_LAST_UPDATED },
+          {
+            lead: "Operated by:",
+            text: `${LEGAL_COMPANY_LEGAL} ("Sharkship", "we", "our", "us")`,
+          },
+          { lead: "Website:", text: LEGAL_WEBSITE },
+          { lead: "Support and privacy contact:", text: LEGAL_SUPPORT_EMAIL },
+        ],
+      },
+      {
+        heading: "1. About this policy",
+        paragraphs: [
+          'This Privacy Policy explains what personal data the Sharkship eWayBill mobile app (the "App") collects, why we collect it, who we share it with, how long we keep it, and the choices and rights you have. It applies to the App on Android and iOS.',
+          "The App is a companion to the Sharkship E-Way Bill platform for GST-registered businesses, transporters and logistics teams. The platform as a whole (including the web application and APIs) is also covered by our Privacy Policy, Terms & Conditions and Cookie Policy (Sections I, III and IV on this page). If anything in this section conflicts with those sections for the App, this section applies to the App.",
+          "By creating an account or using the App you confirm that you have read this policy and consent to the processing described in it. If you do not agree, please do not use the App.",
+        ],
+      },
+      {
+        heading: "2. Information we collect",
+        paragraphs: [
+          { subheading: "2.1 Information you give us" },
+          {
+            table: {
+              columns: ["What", "When and why"],
+              rows: [
+                [
+                  "Account and identity details: name, email address, mobile number, company name, GSTIN, and your role in your organisation",
+                  "When you register or sign in, and when you edit your profile. Used to create and run your account and to identify your organisation.",
+                ],
+                [
+                  "One-time passwords (OTPs) sent to your mobile number or email",
+                  "Used only to verify that you own that number or email, and to sign you in.",
+                ],
+                [
+                  "E-Way Bill portal (API) credentials: the E-Way Bill API username and password for your GSTIN",
+                  "Entered during registration. We send them over an encrypted connection to our servers to verify them and to fetch your GST details, and we later use them to act on the E-Way Bill system on your instruction (for example, generating or updating an e-way bill). The App itself does not keep your portal password on your device after registration.",
+                ],
+                [
+                  "E-way bill and shipment data: consignor and consignee GSTINs, names and addresses, invoice numbers, dates and values, product descriptions and HSN codes, quantities, transporter IDs, vehicle numbers, distances, routes, e-way bill and consolidated e-way bill numbers, multi-vehicle and Part-B details, delivery status",
+                  "When you create, extend, cancel, update, consolidate or look up e-way bills. Used to carry out those actions and to show your dashboards and lists.",
+                ],
+                [
+                  "Warehouse details: warehouse names and addresses",
+                  "When you add or edit warehouses.",
+                ],
+                [
+                  "Profile photo (optional)",
+                  "If you choose to add or change your profile picture. The photo is resized on your device (up to 800 × 800 pixels) before it is uploaded.",
+                ],
+                [
+                  "Messages to us",
+                  "If you email or call us from the Contact Us screen, we keep that correspondence to help you. The App only opens your email or phone app; it does not send the message itself.",
+                ],
+              ],
+            },
+          },
+          { subheading: "2.2 Information we get from other systems" },
+          "When you provide your GSTIN and E-Way Bill API credentials, we receive business details linked to that GSTIN (such as legal and trade name, address, state and registration status) from the GST / E-Way Bill systems operated by the Government of India and its authorised service providers. We also receive status updates for e-way bills you manage.",
+          { subheading: "2.3 Information collected automatically" },
+          {
+            lead: "Usage analytics.",
+            text: "We use PostHog (see section 5) to understand how the App is used and to fix problems. PostHog receives:",
+          },
+          {
+            list: [
+              "your user ID, name, email address and mobile number (so we can recognise you across sessions and help you with support requests);",
+              "app lifecycle events (installed, updated, opened, sent to background);",
+              "the screens you visit and actions you take, such as signing in or out, opening dashboard cards, adding or creating an e-way bill (including the e-way bill number you type when adding an existing one, and any error message if it fails), creating a warehouse, and opening the profile, terms, privacy and contact screens;",
+              "standard device and app properties that the analytics SDK attaches to events, such as operating system and version, device model, app version, language, screen size and network type, and your IP address as seen by PostHog's servers.",
+            ],
+          },
+          "We have not turned on session replay (screen recording) and we do not use analytics for advertising.",
+          {
+            lead: "Technical and security logs.",
+            text: "Our servers log API requests, timestamps, IP addresses, error details and account activity to keep the service secure and working.",
+          },
+          {
+            lead: "App updates.",
+            text: "The App can receive small code updates over the air through Shorebird. To check for an update, the App sends technical details such as the app's release version, platform and processor type; it does not send your personal data.",
+          },
+          {
+            lead: "Fonts.",
+            text: "The App downloads its text fonts from Google Fonts when needed. Google therefore receives your IP address and basic device information with that request, as it would for any internet request.",
+          },
+          { subheading: "2.4 Information stored on your device" },
+          "To keep you signed in, the App stores the following in its private storage area on your device: your access token, user ID, name, email address, mobile number, GSTIN, role, profile-picture link, and the list of organisations linked to your number. This is deleted when you log out. Uninstalling the App also removes it. If you export a list to Excel, the file is saved to a location you choose on your device and stays there until you delete it.",
+          { subheading: "2.5 What the App does not collect" },
+          "The App does not collect or access your location, contacts, microphone, SMS messages, advertising ID, or your photo library as a whole (see section 3). It does not collect Aadhaar, PAN, driving-licence, bank, card or UPI information. Some of those items are collected only when you use other parts of the Sharkship platform, such as the web application, and are covered by the platform policy (Section I on this page).",
+        ],
+      },
+      {
+        heading: "3. Device permissions",
+        paragraphs: [
+          {
+            table: {
+              columns: ["Permission", "How the App uses it"],
+              rows: [
+                [
+                  "Internet / network",
+                  "To connect to Sharkship servers and the E-Way Bill system. The App also checks whether your device is online so that it can show a helpful message when it is not.",
+                ],
+                [
+                  "Camera (optional)",
+                  'Only if you choose "Take photo" when setting a profile picture. The App asks for permission at that moment. Photos are not taken in the background.',
+                ],
+                [
+                  "Photos (optional)",
+                  'If you choose "Gallery", the App opens your device\'s system photo picker. The App receives only the single image you select, not your whole library.',
+                ],
+                [
+                  "Files",
+                  "When you export to Excel, the App uses your device's file-save dialog so you choose where the file goes, and then offers to open it in another app.",
+                ],
+              ],
+            },
+          },
+          "You can withdraw camera permission at any time in your device settings. The App will continue to work, but you will not be able to take a profile photo.",
+        ],
+      },
+      {
+        heading: "4. How we use your information",
+        paragraphs: [
+          "We use personal data to:",
+          {
+            list: [
+              "create and secure your account, verify you by OTP, and keep you signed in;",
+              "verify your E-Way Bill API credentials and GSTIN, and generate, update, extend, cancel, consolidate and track e-way bills on your instruction;",
+              "show your dashboards, lists, warehouses and exports;",
+              "provide customer support and respond to your requests;",
+              "understand how the App is used, find and fix bugs, and improve it;",
+              "detect and prevent fraud, misuse and security incidents;",
+              "meet our legal, tax, audit and regulatory obligations and respond to lawful requests.",
+            ],
+          },
+          "We rely on your consent (given when you register and use the App) and on the other lawful uses permitted by Indian law, such as performing the service you asked for, complying with the law and protecting against fraud. We do not use your data for automated decisions that have legal effect on you, and we do not use it to show you third-party advertising.",
+        ],
+      },
+      {
+        heading: "5. Who we share information with",
+        paragraphs: [
+          "We do not sell or rent your personal data. We share it only as follows.",
+          {
+            table: {
+              columns: ["Recipient", "What they receive and why"],
+              rows: [
+                [
+                  "Government E-Way Bill / GST systems (NIC, GSTN and authorised providers)",
+                  "E-way bill details and your portal credentials, so that e-way bills can be generated and managed. These systems are run by the government and are governed by their own policies.",
+                ],
+                [
+                  "PostHog Inc. (analytics, US cloud: us.i.posthog.com)",
+                  "The analytics data described in section 2.3. PostHog acts on our behalf. See posthog.com/privacy.",
+                ],
+                [
+                  "Cloud hosting providers",
+                  "Hosting and storage of the data you submit, so the service can run.",
+                ],
+                [
+                  "Shorebird",
+                  "App release and platform details to deliver app updates (section 2.3). No personal data.",
+                ],
+                [
+                  "Google (Google Fonts)",
+                  "Your IP address and basic device information when fonts are downloaded.",
+                ],
+                [
+                  "Other users in your organisation",
+                  "If your account belongs to an organisation, other authorised users there may see the e-way bills, warehouses and activity of that organisation according to their role.",
+                ],
+                [
+                  "Professional advisers, auditors and insurers",
+                  "Where needed to protect our legal rights or run our business, under confidentiality duties.",
+                ],
+                [
+                  "Authorities",
+                  "Courts, tax or regulatory bodies and law enforcement, where the law or a valid legal order requires it.",
+                ],
+                [
+                  "A successor business",
+                  "If Sharkship is involved in a merger, acquisition or sale of assets, your data may transfer to the new owner, who must honour this policy.",
+                ],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "6. Where your data is processed",
+        paragraphs: [
+          "Sharkship's data is hosted with our cloud hosting providers. Our analytics provider, PostHog, stores data in the United States. Your data may therefore be processed outside India. We use providers that apply appropriate security measures, and we transfer data only where Indian law permits.",
+        ],
+      },
+      {
+        heading: "7. How long we keep your data",
+        paragraphs: [
+          {
+            list: [
+              "Account details are kept while your account is active and are deleted within 30 days of a verified deletion request (section 9).",
+              "E-way bill and invoice-related records are kept for the period required under GST, tax and audit rules, because businesses must keep such records and because they may be needed to resolve disputes.",
+              "Server and security logs are kept only for as long as needed to keep the service secure and working.",
+              "Analytics data is kept in PostHog only for as long as needed to understand and improve the App.",
+              "Profile photos are deleted with your account.",
+            ],
+          },
+          "After these periods we delete the data or make it anonymous. We may keep anonymised or aggregated information that cannot identify you. Some records must be kept by law even after you delete your account.",
+        ],
+      },
+      {
+        heading: "8. Your rights and choices",
+        paragraphs: [
+          "Under Indian law, including the Digital Personal Data Protection Act, 2023 as it comes into force, you can:",
+          {
+            list: [
+              "Access the personal data we hold about you and a summary of how it is used;",
+              "Correct or update inaccurate or incomplete data (you can edit your name from the Profile screen, or write to us for other fields);",
+              "Ask us to erase your personal data (see section 9);",
+              "Withdraw consent for processing that depends on your consent, such as analytics, by writing to us. Withdrawing consent for processing that is essential to the service may mean we can no longer provide the service;",
+              "Nominate another person to exercise your rights if you die or become unable to do so;",
+              "Complain to us (section 12) and, if you are not satisfied, to the Data Protection Board of India once it is operational.",
+            ],
+          },
+          `To use these rights, email ${LEGAL_SUPPORT_EMAIL} from the email address registered on your account. We may ask you to confirm your identity before we act, and we will reply within the period in section 12.`,
+        ],
+      },
+      {
+        heading: "9. Deleting your account and data",
+        paragraphs: [
+          "You can ask us to delete your Sharkship account and the personal data linked to it at any time.",
+          {
+            ordered: true,
+            list: [
+              `Email ${LEGAL_SUPPORT_EMAIL} from your registered email address with the subject line "Account deletion request" and mention the mobile number and GSTIN on your account.`,
+              "We will confirm your identity and acknowledge your request within 3 working days.",
+              "We will delete or anonymise your account within 30 days, subject to the exceptions below, and confirm by email.",
+            ],
+          },
+          {
+            lead: "What is deleted:",
+            text: "your profile (name, email, mobile number, profile photo), your sign-in access, and analytics data linked to your user ID.",
+          },
+          {
+            lead: "What we may keep:",
+            text: "e-way bill and invoice-related records and audit logs that we are required or entitled to keep under GST, tax, audit or other laws, or that are needed to resolve a dispute, for the period in section 7. These are no longer used for anything else.",
+          },
+          "If you only want to remove the data stored on your device, log out from the Profile screen or uninstall the App. Logging out does not delete your account.",
+        ],
+      },
+      {
+        heading: "10. Security",
+        paragraphs: [
+          "We protect your data with measures that include encrypted connections (HTTPS) between the App and our servers, OTP-based sign-in, access tokens that are cleared from your device when you log out, role-based access within organisations, and restricted access to our systems. You can help by keeping your phone locked, never sharing OTPs, passwords or API credentials, and logging out on shared devices.",
+          "No system is completely secure. If a personal data breach affects you, we will notify you and the authorities as the law requires.",
+        ],
+      },
+      {
+        heading: "11. Children",
+        paragraphs: [
+          "The App is built for businesses and is not meant for anyone under 18. We do not knowingly collect data from children. If you think a child has given us personal data, contact us and we will delete it.",
+        ],
+      },
+      {
+        heading: "12. Contact and Grievance Officer",
+        paragraphs: [
+          "For privacy questions, requests or complaints, contact our Grievance Officer:",
+          { lead: "Email:", text: LEGAL_SUPPORT_EMAIL },
+          {
+            lead: "Address:",
+            text: `${LEGAL_COMPANY_LEGAL}, ${LEGAL_OFFICE_ADDRESS}`,
+          },
+          "We will acknowledge complaints within 48 hours and aim to resolve them within 30 days of receiving them.",
+        ],
+      },
+      {
+        heading: "13. Changes to this policy",
+        paragraphs: [
+          'We may update this policy when the App, our practices or the law change. We will post the new version at this address with a new "Last updated" date and, for material changes, tell you in the App or by email. If you keep using the App after a change takes effect, that means you accept the updated policy, unless the law requires us to ask for your consent again.',
+        ],
+      },
+    ],
+  },
+  {
     id: "terms-conditions",
-    title: "SECTION II – TERMS & CONDITIONS",
+    title: "SECTION III – TERMS & CONDITIONS",
     content: [
       {
         heading: "Acceptance of Terms",
@@ -269,7 +576,7 @@ export const policySections: PolicySectionData[] = [
   },
   {
     id: "cookie-policy",
-    title: "SECTION III – COOKIE POLICY",
+    title: "SECTION IV – COOKIE POLICY",
     content: [
       {
         heading: "Introduction to Cookies",
@@ -305,7 +612,7 @@ export const policySections: PolicySectionData[] = [
   },
   {
     id: "general-provisions",
-    title: "SECTION IV – GENERAL PROVISIONS",
+    title: "SECTION V – GENERAL PROVISIONS",
     content: [
       {
         heading: "Severability",

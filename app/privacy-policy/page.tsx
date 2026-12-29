@@ -7,7 +7,7 @@ import { policyMeta } from "../data/privacyPolicy";
 export const metadata = {
   title: `${policyMeta.documentTitle} - Sharkship`,
   description:
-    "Privacy Policy, Terms & Conditions, Cookie Policy, and general provisions for Sharkship eWayBill.",
+    "Privacy Policy (web platform and mobile app), Terms & Conditions, Cookie Policy, and general provisions for Sharkship eWayBill.",
 };
 
 export default function PrivacyPolicyPage() {

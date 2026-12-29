@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { APP_STORE_URL, MOBILE_APP_PRIVACY_HREF, PLAY_STORE_URL } from "../data/routes";
 
 export default function Footer() {
     return (
@@ -73,7 +74,7 @@ export default function Footer() {
                                 <span className="block pt-1">Download the App</span>
                                 <div className="mt-1.5 flex flex-row flex-wrap items-center gap-2 sm:gap-3">
                                     <a
-                                        href="https://play.google.com/store/apps/details?id=com.trizip_app.ewb&pcampaignid=web_share"
+                                        href={PLAY_STORE_URL}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex shrink-0 transition-transform hover:scale-[1.02]"
@@ -89,7 +90,7 @@ export default function Footer() {
                                         />
                                     </a>
                                     <a
-                                        href="https://apps.apple.com/in/app/sharkship-ewaybill/id6748875119"
+                                        href={APP_STORE_URL}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex shrink-0 transition-transform hover:scale-[1.02]"
@@ -126,6 +127,11 @@ export default function Footer() {
                             <li className="pt-1">
                                 <Link href="/privacy-policy" className="hover:text-[#2B9AEE] transition-colors">
                                     Privacy Policy
+                                </Link>
+                            </li>
+                            <li className="pt-1">
+                                <Link href={MOBILE_APP_PRIVACY_HREF} className="hover:text-[#2B9AEE] transition-colors">
+                                    App Privacy Policy
                                 </Link>
                             </li>
                             <li className="pt-1">
